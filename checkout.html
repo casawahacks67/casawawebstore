@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASAWA HACKS | Completar Pedido</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/neon-effects.js"></script>
+</head>
+<body class="p-4 md:p-8">
+
+<div class="max-w-md mx-auto">
+    <main class="glass-card p-6 rounded-xl border border-green-500 font-mono">
+        <h2 class="text-base font-bold text-white mb-6">>> COMPLETAR_PEDIDO</h2>
+
+        <form id="checkoutForm" class="space-y-4">
+            <div>
+                <label class="block text-[10px] text-green-500 font-bold uppercase mb-1">Nombre Completo</label>
+                <input type="text" id="clientName" required class="w-full bg-black border border-green-900 rounded p-2.5 text-xs text-white outline-none focus:border-green-400">
+            </div>
+            <div>
+                <label class="block text-[10px] text-green-500 font-bold uppercase mb-1">WhatsApp de Contacto</label>
+                <input type="text" id="clientPhone" required placeholder="Ej: +5212345678" class="w-full bg-black border border-green-900 rounded p-2.5 text-xs text-white outline-none focus:border-green-400">
+            </div>
+            <button type="submit" id="submitBtn" class="btn-primary w-full py-3.5 rounded text-xs font-bold uppercase mt-2">CONFIRMAR_ORDEN_DE_COMPRA</button>
+        </form>
+    </main>
+</div>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem('m7_cart')) || [];
+    if (!cart.length) location.href = 'index.html';
+
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true; submitBtn.textContent = 'Procesando...';
+
+        const total = cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+        const pList = cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity, category: i.category }));
+
+        const { error } = await window.m7Supabase.from('orders').insert([{
+            client_name: document.getElementById('clientName').value.trim(),
+            client_contact: document.getElementById('clientPhone').value.trim(),
+            products_list: pList,
+            total_price: total,
+            status: 'Pendiente'
+        }]);
+
+        if (error) { alert('Error: ' + error.message); submitBtn.disabled = false; submitBtn.textContent = 'CONFIRMAR_ORDEN_DE_COMPRA'; return; }
+        localStorage.removeItem('m7_cart'); location.href = 'mis-pedidos.html';
+    });
+</script>
+</body>
+</html>

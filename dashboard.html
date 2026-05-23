@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASAWA HACKS | Panel Central</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <script src="js/supabase.js"></script>
+    <script src="js/neon-effects.js"></script>
+</head>
+<body class="p-4 md:p-8">
+<div class="max-w-4xl mx-auto font-mono">
+    <header class="flex justify-between items-center mb-6 glass-card p-5 rounded-xl border-l-4 border-green-500">
+        <div>
+            <h1 class="text-base font-bold text-white">>> PANEL_DE_CONTROL</h1>
+        </div>
+        <button id="logoutBtn" class="text-xs border border-red-500 text-red-500 px-3 py-1.5 hover:bg-red-500 hover:text-black rounded transition">[CERRAR_SESION]</button>
+    </header>
+
+    <div class="grid gap-4 sm:grid-cols-2 mb-6">
+        <div class="glass-card p-5 rounded-xl">
+            <p class="text-[10px] text-zinc-500 font-bold uppercase">Productos Registrados</p>
+            <p id="totalProducts" class="text-2xl font-bold text-white mt-1">0</p>
+        </div>
+        <div class="glass-card p-5 rounded-xl">
+            <p class="text-[10px] text-zinc-500 font-bold uppercase">Órdenes Recibidas</p>
+            <p id="totalOrders" class="text-2xl font-bold text-green-500 mt-1">0</p>
+        </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+        <button onclick="location.href='admin-productos.html'" class="glass-card p-5 rounded-xl text-left hover:border-green-400 group">
+            <span class="material-symbols-outlined text-2xl text-green-500 mb-2">inventory_2</span>
+            <h3 class="text-white font-bold text-sm group-hover:text-green-400">PANEL_DE_PRODUCTOS</h3>
+        </button>
+        <button onclick="location.href='admin-pedidos.html'" class="glass-card p-5 rounded-xl text-left hover:border-green-400 group">
+            <span class="material-symbols-outlined text-2xl text-green-500 mb-2">receipt_long</span>
+            <h3 class="text-white font-bold text-sm group-hover:text-green-400">PANEL_DE_ORDENES</h3>
+        </button>
+    </div>
+</div>
+<script>
+    window.m7Supabase.auth.getSession().then(({ data: { session } }) => { if (!session) window.location.href = 'login.html'; });
+    async function loadMetrics() {
+        const { count: pCount } = await window.m7Supabase.from('products').select('*', { count: 'exact', head: true });
+        const { count: oCount } = await window.m7Supabase.from('orders').select('*', { count: 'exact', head: true });
+        document.getElementById('totalProducts').textContent = pCount || 0;
+        document.getElementById('totalOrders').textContent = oCount || 0;
+    }
+    document.getElementById('logoutBtn').onclick = async () => { await window.m7Supabase.auth.signOut(); location.href = 'index.html'; };
+    loadMetrics();
+</script>
+</body>
+</html>

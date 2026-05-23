@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASAWA HACKS | INICIO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #00ff00;
+        }
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(0, 10, 0, 0.85);
+            border: 1px solid #00ff00;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.1);
+        }
+        .btn-primary {
+            background: #000000;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #00ff00;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+        }
+        .category-btn.active {
+            background: #00ff00;
+            color: #000000;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+        }
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-mono p-4 md:p-8 selection:bg-green-500 selection:text-black">
+
+    <canvas id="matrixCanvas" class="matrix-bg"></canvas>
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        
+        <header class="glass-card p-4 rounded-xl flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <img src="https://cdn.discordapp.com/attachments/1392353976590008423/1507578698440642580/CASAWA_LOGO_2.png?ex=6a126993&is=6a111813&hm=4798d0bd8e14e3a8752e99e4f138fab403eaacf33155393e72d29be31d65e927" alt="Logo" class="h-14 w-auto object-contain border border-green-500/40 p-1 rounded-lg bg-black/60 shadow-[0_0_10px_rgba(0,255,0,0.3)]">
+                <span class="text-white font-bold text-base tracking-widest">CASAWA <span class="text-green-500">HACKS</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-2 border border-green-950 rounded hover:border-green-500 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-green-500 text-black font-black text-[9px] h-3.5 w-3.5 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <a href="login.html" class="p-2 border border-green-950 rounded hover:border-green-500 text-[11px] text-green-500 transition">
+                    [ADMIN_PANEL]
+                </a>
+            </div>
+        </header>
+
+        <div class="flex flex-wrap gap-2 px-1">
+            <button onclick="filterCategory('TODOS', this)" class="category-btn active border border-green-500 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition hover:bg-green-500 hover:text-black">
+                [VER_TODOS]
+            </button>
+            <button onclick="filterCategory('ANDROID', this)" class="category-btn border border-green-900 text-green-400 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition hover:bg-green-500 hover:text-black">
+                ANDROID
+            </button>
+            <button onclick="filterCategory('IOS', this)" class="category-btn border border-green-900 text-green-400 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition hover:bg-green-500 hover:text-black">
+                IOS
+            </button>
+            <button onclick="filterCategory('PC', this)" class="category-btn border border-green-900 text-green-400 px-4 py-1.5 rounded text-[11px] font-bold uppercase tracking-wider transition hover:bg-green-500 hover:text-black">
+                PC
+            </button>
+        </div>
+
+        <main>
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h2 id="sectionTitle" class="text-xs font-bold tracking-widest text-white uppercase">&gt;&gt; MODULOS_DISPONIBLES: TODOS</h2>
+                <span id="dbStatus" class="text-[10px] text-green-600 animate-pulse">DECRYPTING_DATABASE...</span>
+            </div>
+            
+            <div id="productsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                </div>
+        </main>
+
+       <footer class="glass-card p-6 md:p-8 rounded-xl border border-green-950/60 bg-black/90 grid gap-8 md:grid-cols-3 items-start text-xs">
+            
+            <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                    <span class="text-white font-black uppercase tracking-wider text-sm">CASAWA <span class="text-green-500">HACKS</span></span>
+                </div>
+                <p class="text-zinc-400 leading-relaxed font-mono text-[11px]">
+                    Tu rincón cyber-premium para optimizaciones extremas, software a medida y herramientas de alta calidad. Desarrollado con tecnología de punta y soporte dedicado.
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <h3 class="text-white font-bold uppercase tracking-wider flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    COMUNIDADES Y REDES
+                </h3>
+                <div class="flex flex-col gap-2">
+                    <a href="https://discord.gg/casawa" target="_blank" class="w-full max-w-xs bg-zinc-950/80 border border-green-950/40 hover:border-green-500 rounded-lg p-2.5 flex items-center gap-3 transition group text-zinc-300 hover:text-white">
+                        <span class="text-green-500 group-hover:scale-110 transition">●</span>
+                        <span class="font-mono tracking-wide text-[11px]">Servidor de Discord</span>
+                    </a>
+                    <a href="https://youtube.com/@casawa_ff?si=VrBu2-Zch5WWcPIv" target="_blank" class="w-full max-w-xs bg-zinc-950/80 border border-green-950/40 hover:border-green-500 rounded-lg p-2.5 flex items-center gap-3 transition group text-zinc-300 hover:text-white">
+                        <span class="text-red-500 group-hover:scale-110 transition">■</span>
+                        <span class="font-mono tracking-wide text-[11px]">Canal de YouTube</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h3 class="text-white font-bold uppercase tracking-wider flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    ¿NECESITAS AYUDA?
+                </h3>
+                <p class="text-zinc-400 font-mono text-[11px] leading-relaxed">
+                    Si tienes dudas sobre una instalación, plan o deseas atención directa personalizada, escríbenos:
+                </p>
+                <a href="http://wa.me/527341183976" target="_blank" class="inline-flex items-center gap-2 border border-green-500 bg-green-950/10 hover:bg-green-500 hover:text-black font-black text-[11px] tracking-wider uppercase px-4 py-3 rounded-lg shadow-[0_0_12px_rgba(0,255,0,0.1)] transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    SOPORTE VÍA WHATSAPP
+                </a>
+            </div>
+
+            <div class="col-span-full pt-4 border-t border-green-950/40 flex flex-col sm:flex-row justify-between items-center gap-2 text-[10px] text-zinc-600 font-mono">
+                <p>© 2026 CASAWA STORE. Todos los derechos reservados. Diseñado con tecnología Cyberpunk.</p>
+                <p class="text-[9px] text-green-900/60">CASAWA_HACKS_V2.0</p>
+            </div>
+        </footer>
+    </div>
+
+    <dialog id="productModal" class="glass-card w-full max-w-md p-6 rounded-xl border border-green-500 font-mono text-xs text-green-500">
+        <div class="flex justify-end">
+            <button onclick="document.getElementById('productModal').close()" class="text-red-500 font-bold hover:text-red-400 border border-red-950 rounded px-2 py-0.5 text-[10px]">[X]</button>
+        </div>
+        <div id="modalContent"></div>
+    </dialog>
+
+    <div id="cartSidebar" class="fixed top-0 right-0 h-full w-full sm:w-80 glass-card z-50 transform translate-x-full transition-transform duration-300 p-4 font-mono text-xs flex flex-col justify-between">
+        <div>
+            <div class="flex justify-between items-center border-b border-green-900 pb-3 mb-4">
+                <h3 class="text-white font-bold tracking-widest uppercase">ORDEN_DE_COMPRA</h3>
+                <button onclick="toggleCart()" class="text-red-500 font-bold">[CERRAR]</button>
+            </div>
+            <div id="cartItems" class="space-y-3 overflow-y-auto max-h-[60vh] pr-1">
+                </div>
+        </div>
+        
+        <div class="border-t border-green-900 pt-3 bg-black/40">
+            <div class="flex justify-between text-sm font-bold text-white mb-4">
+                <span>TOTAL:</span>
+                <span id="cartTotal" class="text-green-400">$0.00</span>
+            </div>
+            <div class="space-y-2">
+                <input type="text" id="clientName" placeholder="TU NOMBRE / ALIAS" class="w-full bg-black border border-green-900 rounded p-2 text-white outline-none focus:border-green-500 text-xs">
+                <input type="text" id="clientContact" placeholder="TELEGRAM / WHATSAPP" class="w-full bg-black border border-green-900 rounded p-2 text-white outline-none focus:border-green-500 text-xs">
+                
+                <button onclick="checkoutOrder()" class="btn-primary w-full py-3 rounded text-xs font-black uppercase tracking-widest">
+                    ENVIAR_SOLICITUD
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let cart = [];
+        let currentCategory = "TODOS";
+
+        // Inicializar Matrix Background Efecto
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const letters = Array(256).join("10").split("");
+        const drawMatrix = () => {
+            ctx.fillStyle = "rgba(0, 0, 0, .05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ff00"; ctx.font = "10px monospace";
+            letters.map((y_pos, index) => {
+                const text = String.fromCharCode(3e4 + Math.random() * 33); const x_pos = index * 10;
+                ctx.fillText(text, x_pos, y_pos);
+                letters[index] = (y_pos > 758 + Math.random() * 1e4) ? 0 : y_pos + 10;
+            });
+        };
+        setInterval(drawMatrix, 33);
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+        // Cargar Base de Datos Supabase
+        async function fetchLiveCatalog() {
+            const { data, error } = await window.m7Supabase.from('products').select('*').order('hot', { ascending: false });
+            if (error) {
+                document.getElementById('dbStatus').innerText = "ERROR_CONNECTION_FAILED";
+                return;
+            }
+            allProducts = data;
+            document.getElementById('dbStatus').innerText = "DATABASE_SYNCHRONIZED";
+            renderProducts();
+        }
+
+        // Renderizar los productos con imágenes visibles desde afuera
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            
+            const filtered = allProducts.filter(p => {
+                if (currentCategory === "TODOS") return true;
+                return p.category?.toUpperCase() === currentCategory;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p class="col-span-full text-green-800 italic text-center py-12">NO_MODULES_FOUND_FOR_THIS_CATEGORY</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="glass-card rounded-xl flex flex-col justify-between relative border-l-2 overflow-hidden ${p.hot ? 'border-l-amber-500' : 'border-l-green-500'}">
+                    ${p.hot ? '<span class="absolute top-2 right-2 z-10 text-[8px] bg-amber-500 text-black px-1.5 py-0.5 rounded font-black tracking-widest">HOT</span>' : ''}
+                    
+                    ${p.image ? `
+                        <div class="w-full h-40 border-b border-green-950 bg-black/40 overflow-hidden">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover opacity-75 hover:opacity-100 transition duration-300">
+                        </div>
+                    ` : ''}
+
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[9px] text-green-600 font-bold uppercase tracking-wider">${p.category || 'SOFTWARE'}</span>
+                            <h3 class="text-white text-base font-bold tracking-tight mt-0.5">${p.name}</h3>
+                            <p class="text-zinc-400 text-[11px] line-clamp-2 mt-1.5 leading-snug">${p.description || 'Sin descripción disponible.'}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-green-950/40 flex justify-between items-center">
+                            <span class="text-green-400 font-bold text-sm font-mono">${p.plans && p.plans.length ? `Desde $${Math.min(...p.plans.map(o=>o.price))}` : `$${p.price}`}</span>
+                            <button onclick="openProductModal(${p.id})" class="btn-primary text-[10px] px-3 py-1.5 rounded uppercase font-bold tracking-wider">VER_DETALLES</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Sistema dinámico para cambiar de pestaña/categoría
+        function filterCategory(category, buttonElement) {
+            currentCategory = category.toUpperCase();
+            
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-green-500');
+                btn.classList.add('border-green-900', 'text-green-400');
+            });
+            buttonElement.classList.add('active', 'border-green-500');
+            buttonElement.classList.remove('border-green-900', 'text-green-400');
+
+            document.getElementById('sectionTitle').innerText = `>> MODULOS_DISPONIBLES: ${currentCategory}`;
+            renderProducts();
+        }
+
+        // CONTROL DEL MODAL
+        function openProductModal(id) {
+            const p = allProducts.find(item => item.id === id);
+            const modal = document.getElementById('productModal');
+            
+            let plansHTML = p.plans?.length ? `
+                <div class="mb-4">
+                    <label class="block text-[10px] text-green-500 font-bold mb-2 uppercase tracking-widest">Seleccionar Plan:</label>
+                    <div class="grid gap-2">${p.plans.map((pl, i) => `
+                        <label class="border border-green-500/30 bg-black/80 p-3 rounded flex justify-between items-center text-xs cursor-pointer hover:border-green-400 transition">
+                            <div class="flex items-center gap-3">
+                                <input type="radio" name="m_plan" value="${i}" ${i === 0 ? 'checked' : ''} class="accent-green-500 h-3.5 w-3.5">
+                                <span class="text-white font-mono font-bold uppercase tracking-wide">${pl.name}</span>
+                            </div>
+                            <span class="text-green-400 font-mono font-black text-sm">$${pl.price}</span>
+                        </label>`).join('')}
+                    </div>
+                </div>` : '';
+
+            let mediaHTML = '';
+            if (p.youtube_url) {
+                let vidId = p.youtube_url.split('v=')[1]?.split('&')[0] || p.youtube_url.split('/').pop();
+                mediaHTML = `<div class="mb-4 aspect-video w-full border border-green-900 rounded overflow-hidden"><iframe class="w-full h-full" src="https://www.youtube.com/embed/${vidId}" frameborder="0" allowfullscreen></iframe></div>`;
+            } else if (p.image) {
+                mediaHTML = `<img src="${p.image}" class="w-full border border-green-900 rounded bg-black mb-4">`;
+            }
+
+            let featuresHTML = p.features ? `<div class="mb-4 border border-green-950 p-3 rounded bg-black/20"><p class="text-[10px] text-green-500 font-bold mb-1">CARACTERÍSTICAS:</p><p class="text-zinc-300 text-xs whitespace-pre-line">${p.features}</p></div>` : '';
+            let tutorialHTML = p.tutorial_url ? `<a href="${p.tutorial_url}" target="_blank" class="block text-center text-xs text-cyan-400 underline mb-4">[VER_TUTORIAL_DE_INSTALACION]</a>` : '';
+
+            document.getElementById('modalContent').innerHTML = `
+                <div class="font-mono pt-4">
+                    ${mediaHTML}
+                    <span class="text-[10px] text-green-500 font-bold uppercase">${p.category || 'SOFTWARE'}</span>
+                    <h2 class="text-xl font-bold text-white mb-2">${p.name}</h2>
+                    <p class="text-zinc-300 text-xs mb-4 leading-relaxed">${p.description || 'Sin descripción disponible.'}</p>
+                    ${featuresHTML}
+                    ${tutorialHTML}
+                    ${plansHTML}
+                    <button onclick="addModalToCart(${p.id})" class="btn-primary w-full py-3 rounded text-xs uppercase mt-2 tracking-wider">CONFIRMAR_Y_AGREGAR</button>
+                </div>`;
+            modal.showModal();
+        }
+
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('translate-x-0'); }
+
+        function addModalToCart(id) {
+            const p = allProducts.find(item => item.id === id);
+            let finalName = p.name;
+            let finalPrice = p.price;
+
+            if (p.plans && p.plans.length) {
+                const selectedIndex = document.querySelector('input[name="m_plan"]:checked').value;
+                const chosenPlan = p.plans[selectedIndex];
+                finalName = `${p.name} (${chosenPlan.name})`;
+                finalPrice = chosenPlan.price;
+            }
+
+            cart.push({ id: p.id, name: finalName, price: finalPrice });
+            document.getElementById('productModal').close();
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const container = document.getElementById('cartItems');
+            if(cart.length === 0) {
+                container.innerHTML = `<p class="text-green-800 italic text-center py-8">CARRITO_VACIO</p>`;
+                document.getElementById('cartTotal').innerText = "$0.00";
+                return;
+            }
+            container.innerHTML = cart.map((item, index) => `
+                <div class="border border-green-950/60 p-2 rounded flex justify-between items-center bg-black/40">
+                    <div>
+                        <p class="text-white font-bold text-[11px]">${item.name}</p>
+                        <p class="text-green-400">$${item.price}</p>
+                    </div>
+                    <button onclick="removeCartItem(${index})" class="text-red-500 font-bold px-1 hover:text-red-400 text-xs">[×]</button>
+                </div>
+            `).join('');
+
+            let total = cart.reduce((acc, i) => acc + i.price, 0);
+            document.getElementById('cartTotal').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function removeCartItem(index) { cart.splice(index, 1); updateCartUI(); }
+
+        // PROCESO SILENCIOSO: Sube los datos limpios a la tabla 'orders' de Supabase
+        async function checkoutOrder() {
+            const name = document.getElementById('clientName').value.trim();
+            const contact = document.getElementById('clientContact').value.trim();
+            
+            if(!name || !contact) return alert('Por favor, ingresa tu Nombre y un medio de Contacto.');
+            if(cart.length === 0) return alert('El carrito está vacío.');
+
+            const total = cart.reduce((acc, i) => acc + i.price, 0);
+
+            // Sube la información a Supabase para que la leas desde tu Admin Panel
+            const { error } = await window.m7Supabase.from('orders').insert([{
+                client_name: name,
+                client_contact: contact,
+                products_list: cart,
+                total_price: total,
+                status: 'Pendiente'
+            }]);
+
+            if(error) {
+                return alert('Error de red: No se pudo registrar la solicitud en el sistema.');
+            }
+
+            // Alerta estética y reseteo interno sin salir de la web
+            alert('¡SOLICITUD ENVIADA!\nTu pedido ha sido registrado. Un administrador se pondrá en contacto contigo a la brevedad.');
+
+            // Limpieza del carrito de compras
+            cart = []; 
+            updateCartUI(); 
+            toggleCart();
+            
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientContact').value = '';
+        }
+
+        fetchLiveCatalog();
+    </script>
+</body>
+</html>
